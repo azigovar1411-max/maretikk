@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Маретик 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body {
+margin: 0;
+background: linear-gradient(135deg, #ffd5e5, #ff9bcf, #ffe6f2);
+color: #ffffff;
+font-family: "Great Vibes", cursive;
+text-align: center;
+height: 100vh;
+overflow: hidden;
+display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+}
+
+h1 {
+font-size: 72px;
+white-space: nowrap;
+opacity: 0;
+transition: 1.5s;
+text-shadow: 0 0 28px #ffbde5;
+}
+
+p {
+font-size: 38px;
+width: 80%;
+}
+
+button {
+padding: 17px 40px;
+font-size: 28px;
+border: none;
+border-radius: 18px;
+cursor: pointer;
+background: white;
+color: #ff53a5;
+font-family: "Great Vibes", cursive;
+margin-top: 30px;
+}
+
+.hidden { display: none; }
+
+/* большие сердца на фоне */
+.big-heart {
+position: fixed;
+font-size: 90px;
+opacity: 0.18;
+animation: float 14s infinite linear;
+color: #ffffff;
+}
+
+@keyframes float {
+0% { transform: translateY(0) rotate(0deg); }
+100% { transform: translateY(-120vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="page1">
+<h1 id="title"></h1>
+<button onclick="start()">Нажми сюда 💗</button>
+</div>
+
+<div id="page2" class="hidden">
+<p>Пусть в твоей жизни всегда будет свет, тепло и счастье.<br>
+Пусть мечты исполняются легко и красиво.<br>
+Ты вдохновляешь силой и нежностью 💗</p>
+<button onclick="confettiWish()">Открыть подарок 🎁</button>
+</div>
+
+<audio id="music" src="https://cdn.pixabay.com/audio/2022/03/15/audio_fcbe1b5c44.mp3"></audio>
+
+<script>
+function typeWriter(text, element) {
+let i = 0;
+element.innerHTML = "";
+let timer = setInterval(() => {
+element.innerHTML += text[i];
+i++;
+if (i === text.length) clearInterval(timer);
+}, 120);
+}
+
+function start() {
+const title = document.getElementById("title");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+
+document.getElementById("music").play();
+typeWriter("С днём рождения, моя Маретик 💗", title);
+title.style.opacity = "1";
+
+setTimeout(() => {
+page1.classList.add("hidden");
+page2.classList.remove("hidden");
+}, 3500);
+}
+
+function confettiWish() {
+startConfetti();
+}
+
+// конфетти
+function startConfetti() {
+const duration = 6 * 1000;
+const animationEnd = Date.now() + duration;
+const defaults = { startVelocity: 28, spread: 360, ticks: 70, zIndex: 9999 };
+
+function randomInRange(min, max) {
+return Math.random() * (max - min) + min;
+}
+
+const interval = setInterval(function() {
+const timeLeft = animationEnd - Date.now();
+if (timeLeft <= 0) return clearInterval(interval);
+
+const particleCount = 80 * (timeLeft / duration);
+confetti(Object.assign({}, defaults, { particleCount,
+origin: { x: randomInRange(0, 1), y: Math.random() - 0.2 }
+}));
+}, 250);
+}
+
+// большие сердца плавающие
+setInterval(() => {
+let heart = document.createElement("div");
+heart.innerHTML = "💗";
+heart.classList.add("big-heart");
+heart.style.left = Math.random() * 100 + "vw";
+heart.style.animationDuration = (9 + Math.random() * 6) + "s";
+document.body.appendChild(heart);
+
+setTimeout(() => heart.remove(), 15000);
+}, 800);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+</body>
+</html>
